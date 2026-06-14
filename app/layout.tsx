@@ -10,16 +10,16 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: {
-    default: "Trace.health — Dein kompletter Gesundheits-Check in deiner Apotheke",
+    default: "Trace.health — Die tiefste Ebene deiner Gesundheit",
     template: "%s · Trace.health",
   },
   description:
-    "Blutabnahme in deiner Apotheke um die Ecke. 90+ Biomarker, Ergebnisse in 24h in der App. Jetzt Apotheke in Berlin finden.",
+    "Dein Wearable misst die Oberfläche. Trace misst dein Blut: 120+ Biomarker, Start-Scan + Re-Check nach 6 Monaten — in deiner Apotheke. 365 €/Jahr, jederzeit kündbar.",
   metadataBase: new URL("https://trace.health"),
   openGraph: {
-    title: "Trace.health — Gesundheits-Check in deiner Apotheke",
+    title: "Trace.health — Die tiefste Ebene deiner Gesundheit",
     description:
-      "Blutabnahme in deiner Apotheke um die Ecke. 90+ Biomarker, Ergebnisse in 24h.",
+      "Dein Wearable kennt deinen Puls. Trace kennt deinen Körper — 120+ Biomarker im Verlauf, in deiner Apotheke. Ab 30 €/Monat.",
     type: "website",
     locale: "de_DE",
   },

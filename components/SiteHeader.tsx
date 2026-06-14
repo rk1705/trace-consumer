@@ -22,7 +22,7 @@ export function SiteHeader({ showCta = true }: { showCta?: boolean }) {
           </Link>
           {showCta && (
             <ButtonLink href="/apotheke" size="md">
-              Apotheke finden
+              Mitglied werden
             </ButtonLink>
           )}
         </nav>

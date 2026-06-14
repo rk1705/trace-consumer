@@ -5,8 +5,8 @@ import { Stepper } from "@/components/Stepper";
 import { ProductSelector } from "@/components/ProductSelector";
 
 export const metadata: Metadata = {
-  title: "Test wählen",
-  description: "Wähle deinen Gesundheits-Check: Basis, Full-Check Scan oder Performance.",
+  title: "Mitgliedschaft wählen",
+  description: "Werde Trace-Mitglied oder buche einen einzelnen Check.",
 };
 
 export default function TestPage() {
@@ -18,11 +18,11 @@ export default function TestPage() {
           <Stepper current={2} />
           <div className="mt-10 text-center">
             <h1 className="h-display text-3xl font-semibold sm:text-4xl">
-              Wähle deinen Gesundheits-Check
+              Dein Körper, das ganze Jahr im Blick
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-ink-soft">
-              Vom schnellen Überblick bis zur maximalen Tiefe — alle Checks mit
-              Ergebnissen in 24h in der App.
+              Werde Mitglied und miss den Verlauf — oder buche einen einzelnen Check.
+              Ergebnisse in 24h in der App.
             </p>
           </div>
           <div className="mt-12">

@@ -24,7 +24,7 @@ export default function FastGeschafftPage() {
             <p className="mt-3 text-ink-soft">
               Trace.health geht in deiner Apotheke gerade an den Start. Trag dich ein und
               wir benachrichtigen dich als <span className="font-medium text-ink">Erste:r</span>,
-              sobald du deinen Check buchen kannst — mit{" "}
+              sobald du deine Mitgliedschaft starten kannst — mit{" "}
               <span className="font-medium text-ink">20 % Early-Access-Rabatt</span>.
             </p>
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getProduct, DEFAULT_PRODUCT_KEY, formatEuro } from "@/lib/products";
+import { getProduct, DEFAULT_PRODUCT_KEY, formatEuro, isMembership } from "@/lib/products";
 import { useFunnel } from "@/lib/store";
 import { track } from "@/lib/track";
 import { Button } from "./Button";
@@ -33,6 +33,7 @@ export function CheckoutClient() {
   const [time, setTime] = useState<string>("");
 
   const days = useMemo(() => nextDays(6), []);
+  const membership = isMembership(product?.key);
 
   // Ohne Apotheke/Test zurück in den Funnel.
   useEffect(() => {
@@ -130,7 +131,15 @@ export function CheckoutClient() {
           <h2 className="text-lg font-semibold">Deine Bestellung</h2>
 
           <dl className="mt-4 flex flex-col gap-3 text-sm">
-            <Row label="Leistung" value={`${product.name} · ${product.biomarkers}+ Biomarker`} />
+            <Row
+              label="Leistung"
+              value={product.name}
+              sub={
+                membership
+                  ? "Start-Scan (120+ Biomarker) + Re-Check nach 6 Monaten"
+                  : `${product.biomarkers}+ Biomarker`
+              }
+            />
             <Row label="Apotheke" value={pharmacy.name} sub={`${pharmacy.street}, ${pharmacy.plz} Berlin`} />
             <Row
               label="Termin"
@@ -145,11 +154,21 @@ export function CheckoutClient() {
           <div className="my-5 border-t border-line" />
 
           <div className="flex items-baseline justify-between">
-            <span className="text-sm text-muted">Gesamt</span>
-            <span className="text-2xl font-semibold tracking-tight">
-              {formatEuro(product.price)}
+            <span className="text-sm text-muted">{membership ? "Mitgliedschaft" : "Gesamt"}</span>
+            <span className="flex items-baseline gap-1">
+              <span className="text-2xl font-semibold tracking-tight">
+                {formatEuro(product.price)}
+              </span>
+              {membership && product.unit && (
+                <span className="text-sm text-muted">{product.unit}</span>
+              )}
             </span>
           </div>
+          {membership && product.monthly && (
+            <p className="mt-1 text-right text-xs text-muted">
+              entspricht {formatEuro(product.monthly)} / Monat · jährlich abgerechnet
+            </p>
+          )}
 
           <Button
             size="lg"
@@ -157,11 +176,15 @@ export function CheckoutClient() {
             disabled={submitting}
             className="mt-5 w-full"
           >
-            {submitting ? "Wird verarbeitet…" : `Jetzt kostenpflichtig bestellen (${formatEuro(product.price)})`}
+            {submitting
+              ? "Wird verarbeitet…"
+              : membership
+                ? `Jetzt Mitglied werden (${formatEuro(product.price)}/Jahr)`
+                : `Jetzt kostenpflichtig bestellen (${formatEuro(product.price)})`}
           </Button>
 
           <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted">
-            <LockIcon /> Sichere Bezahlung · SSL-verschlüsselt
+            <LockIcon /> {membership ? "Jederzeit kündbar · SSL-verschlüsselt" : "Sichere Bezahlung · SSL-verschlüsselt"}
           </p>
           <button
             onClick={() => router.push("/test")}
