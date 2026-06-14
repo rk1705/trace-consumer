@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+@theme {
+  /* Trace.health Design-System (orientiert an aware.app) */
+  --color-cream: #f6f4ef;
+  --color-cream-200: #efece3;
+  --color-card: #ffffff;
+  --color-ink: #10221a;
+  --color-ink-soft: #2f3d36;
+  --color-muted: #5b6b63;
+  --color-line: #e7e3da;
+  --color-accent: #0e6b4f;
+  --color-accent-dark: #0a4f3a;
+  --color-accent-soft: #e3f3ea;
+  --color-mint: #c9f2d8;
+  --color-warn: #b4541f;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headlines: eng gesetzt, ruhig */
+.h-display {
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+/* Dezenter Fokus-Ring für Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Leaflet: Karten-Container abrunden */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-cream-200);
 }
