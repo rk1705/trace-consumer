@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { CookieSettingsLink } from "./CookieSettings";
 
 export function SiteFooter() {
   return (
@@ -9,8 +10,8 @@ export function SiteFooter() {
           <div className="max-w-xs">
             <Logo />
             <p className="mt-3 text-sm text-muted">
-              Dein kompletter Gesundheits-Check — Blutabnahme in deiner Apotheke
-              um die Ecke. Ergebnisse in 24h.
+              Die tiefste Ebene deiner Gesundheit — Blutabnahme in deiner Apotheke,
+              im Verlauf gemessen. Ergebnisse in 24h.
             </p>
           </div>
           <nav className="flex flex-col gap-2 text-sm text-muted">
@@ -21,6 +22,7 @@ export function SiteFooter() {
             <Link href="/datenschutz" className="hover:text-ink">
               Datenschutz
             </Link>
+            <CookieSettingsLink />
           </nav>
         </div>
         <p className="mt-10 text-xs text-muted">

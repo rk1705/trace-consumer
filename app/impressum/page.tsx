@@ -14,30 +14,30 @@ export default function ImpressumPage() {
           <div className="mt-6 space-y-4 text-ink-soft">
             <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz).</p>
             <p>
-              {/* TODO: vor Live-Schaltung mit echten Angaben ersetzen */}
-              Trace.health (Projektname)
+              Trace
               <br />
-              [Firmenname / Rechtsform]
+              Ryan Kollat
               <br />
               [Straße &amp; Hausnummer]
               <br />
               [PLZ Ort]
             </p>
             <p>
-              <strong>Vertreten durch:</strong> [Geschäftsführer:in]
+              <strong>Vertreten durch:</strong> Ryan Kollat
             </p>
             <p>
-              <strong>Kontakt:</strong> [E-Mail-Adresse]
+              <strong>Kontakt:</strong>{" "}
+              <a href="mailto:ryan@trace.health" className="underline hover:text-ink">
+                ryan@trace.health
+              </a>
             </p>
             <p>
-              <strong>Registereintrag:</strong> [Amtsgericht, HRB-Nummer]
-            </p>
-            <p>
-              <strong>USt-IdNr.:</strong> [falls vorhanden]
+              <strong>Verantwortlich i. S. d. § 18 Abs. 2 MStV:</strong> Ryan Kollat (Anschrift
+              wie oben)
             </p>
             <p className="text-sm text-muted">
-              Hinweis: Dies ist ein Markttest. Bitte vor Live-Schaltung durch
-              vollständige, rechtskonforme Angaben ersetzen.
+              Hinweis: Die vollständige Anschrift (sowie ggf. Rechtsform, Registereintrag und
+              USt-IdNr.) wird vor der Live-Schaltung ergänzt.
             </p>
           </div>
         </article>

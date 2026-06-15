@@ -1,7 +1,7 @@
 const STEPS = [
   { n: 1, label: "Apotheke" },
   { n: 2, label: "Test" },
-  { n: 3, label: "Bestellen" },
+  { n: 3, label: "Vormerken" },
 ];
 
 export function Stepper({ current }: { current: 1 | 2 | 3 }) {

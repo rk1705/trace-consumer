@@ -9,10 +9,12 @@ import {
   formatEuro,
   memberPrice,
   isMembership,
+  getProduct,
   type Product,
 } from "@/lib/products";
 import { useFunnel } from "@/lib/store";
 import { track } from "@/lib/track";
+import { pixel } from "@/lib/pixel";
 import { Button } from "./Button";
 
 export function ProductSelector() {
@@ -30,9 +32,17 @@ export function ProductSelector() {
     if (!testKey) setTestKey(DEFAULT_PRODUCT_KEY);
   }, [testKey, setTestKey]);
 
+  // Meta-Pixel: ViewContent beim Laden der Panel-Übersicht (einmalig).
+  useEffect(() => {
+    pixel.viewContent("Panel-Übersicht");
+  }, []);
+
   function handleSelect(key: string) {
     setTestKey(key);
     track("TEST_SELECTED", { testKey: key, pharmacyId: pharmacy?.id });
+    // Meta-Pixel: AddToCart mit Panelname + Preis.
+    const p = getProduct(key);
+    if (p) pixel.addToCart(p.name, p.price, p.key);
   }
 
   function handleContinue() {

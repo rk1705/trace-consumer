@@ -5,8 +5,8 @@ import { Stepper } from "@/components/Stepper";
 import { CheckoutClient } from "@/components/CheckoutClient";
 
 export const metadata: Metadata = {
-  title: "Bestellen",
-  description: "Termin wählen und deinen Gesundheits-Check verbindlich buchen.",
+  title: "Vormerken",
+  description: "Merke deinen Test unverbindlich vor und sichere dir 10 % Rabatt auf die erste Buchung.",
 };
 
 export default function BestellenPage() {
@@ -18,10 +18,11 @@ export default function BestellenPage() {
           <Stepper current={3} />
           <div className="mt-10">
             <h1 className="h-display text-3xl font-semibold sm:text-4xl">
-              Fast geschafft — bestätige deine Bestellung
+              Fast geschafft — sichere dir 10 % auf die erste Buchung
             </h1>
             <p className="mt-3 max-w-xl text-ink-soft">
-              Wähle optional einen Wunschtermin und schließe deine Buchung ab.
+              Merke deinen Test unverbindlich vor. Heute zahlst du nichts — du erhältst deinen
+              Rabattcode für die erste Buchung per E-Mail.
             </p>
           </div>
           <div className="mt-10">

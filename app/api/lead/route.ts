@@ -11,6 +11,7 @@ const COOKIE = "tid";
 const LeadSchema = z.object({
   email: z.string().email(),
   consent: z.literal(true),
+  name: z.string().optional(),
   pharmacyId: z.string().optional(),
   pharmacyName: z.string().optional(),
   testKey: z.string().optional(),
@@ -52,6 +53,7 @@ export async function POST(req: NextRequest) {
         sessionId,
         type: "EMAIL_SUBMITTED",
         metadata: {
+          name: data.name ?? null,
           pharmacyId: data.pharmacyId,
           testKey: data.testKey,
           slot: data.slot,
