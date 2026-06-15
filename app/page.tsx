@@ -214,23 +214,36 @@ function Leistungen() {
     <section id="leistungen" className="scroll-mt-20 py-20">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHead
-          eyebrow="Was wird gemessen"
+          eyebrow="Was wir messen"
           title="Über 120 Biomarker — der ganzheitliche Blick auf deinen Körper"
+          sub="Ein Auszug aus den getesteten Werten, gegliedert nach Körpersystem."
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BIOMARKER_CATEGORIES.map((c) => (
             <div
               key={c.name}
-              className="flex items-start gap-4 rounded-2xl border border-line bg-card p-6"
+              className="flex flex-col rounded-2xl border border-line bg-card p-6"
             >
-              <span className="text-2xl">{c.icon}</span>
-              <div>
+              <div className="flex items-center gap-3">
+                <span className="text-2xl">{c.icon}</span>
                 <h3 className="font-semibold">{c.name}</h3>
-                <p className="mt-1 text-sm text-muted">{c.desc}</p>
               </div>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {c.markers.map((m) => (
+                  <li
+                    key={m}
+                    className="rounded-full bg-cream-200 px-3 py-1 text-xs font-medium text-ink-soft"
+                  >
+                    {m}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
+        <p className="mt-6 text-center text-sm text-muted">
+          … und viele weitere. Das vollständige Panel siehst du nach deiner Anmeldung in der App.
+        </p>
       </div>
     </section>
   );

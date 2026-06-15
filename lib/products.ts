@@ -115,11 +115,36 @@ export function memberPrice(price: number): number {
 }
 
 // Biomarker-Kategorien für die Landing-Page ("Was wird gemessen").
+// Repräsentativer Auszug aus über 120 Biomarkern (keine vollständige Liste).
 export const BIOMARKER_CATEGORIES = [
-  { icon: "❤️", name: "Herz & Kreislauf", desc: "Cholesterin, LDL/HDL, Triglyceride" },
-  { icon: "🔥", name: "Stoffwechsel", desc: "Blutzucker, HbA1c, Insulinresistenz" },
-  { icon: "🛡️", name: "Immunsystem", desc: "Blutbild, Entzündungswerte (CRP)" },
-  { icon: "🫀", name: "Leber & Niere", desc: "GOT, GPT, Kreatinin, Harnsäure" },
-  { icon: "⚡", name: "Schilddrüse", desc: "TSH, fT3, fT4" },
-  { icon: "🌿", name: "Vitamine & Mineralien", desc: "Vitamin D, B12, Ferritin, Magnesium" },
+  {
+    icon: "❤️",
+    name: "Herz & Kreislauf",
+    markers: ["Gesamtcholesterin", "LDL", "HDL", "Triglyceride", "Lipoprotein(a)"],
+  },
+  {
+    icon: "🔥",
+    name: "Stoffwechsel & Zucker",
+    markers: ["Glukose", "HbA1c", "Insulin", "Harnsäure"],
+  },
+  {
+    icon: "🛡️",
+    name: "Blutbild & Entzündung",
+    markers: ["Großes Blutbild", "CRP", "Ferritin", "Leukozyten"],
+  },
+  {
+    icon: "🫀",
+    name: "Leber & Niere",
+    markers: ["GOT (AST)", "GPT (ALT)", "Gamma-GT", "Kreatinin", "eGFR"],
+  },
+  {
+    icon: "⚡",
+    name: "Schilddrüse & Hormone",
+    markers: ["TSH", "fT3", "fT4", "Testosteron / Östradiol"],
+  },
+  {
+    icon: "🌿",
+    name: "Vitamine & Mineralien",
+    markers: ["Vitamin D", "Vitamin B12", "Folsäure", "Magnesium", "Zink"],
+  },
 ];
