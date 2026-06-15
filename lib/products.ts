@@ -13,6 +13,8 @@ export type Product = {
   unit?: string;
   /** Monatlicher Vergleichswert (nur Mitgliedschaft), z. B. 30. */
   monthly?: number;
+  /** Tages-Vergleichswert (nur Mitgliedschaft), z. B. 1 — der stärkere Anker. */
+  perDay?: number;
   /** Ehrlicher Wert-Anker, z. B. "Zwei Einzel-Checks kosten 498 €." */
   anchor?: string;
   /** Badge-Text (überschreibt den Default "Beliebt"). */
@@ -31,6 +33,7 @@ export const PRODUCTS: Product[] = [
     name: "Trace Mitgliedschaft",
     price: 365,
     monthly: 30,
+    perDay: 1,
     biomarkers: 120,
     kind: "membership",
     recommended: true,

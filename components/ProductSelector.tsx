@@ -127,9 +127,9 @@ function MembershipCard({ active, onSelect }: { active: boolean; onSelect: () =>
             <span className="text-4xl font-semibold tracking-tight">{formatEuro(p.price)}</span>
             <span className="text-sm text-muted">{p.unit}</span>
           </div>
-          {p.monthly && (
+          {p.perDay && (
             <p className="mt-1 text-sm font-medium text-accent-dark">
-              entspricht {formatEuro(p.monthly)} / Monat
+              das sind nur {formatEuro(p.perDay)} pro Tag
             </p>
           )}
           {p.anchor && <p className="mt-3 text-xs text-muted">{p.anchor}</p>}

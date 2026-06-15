@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Trace.health — Die tiefste Ebene deiner Gesundheit",
     description:
-      "Dein Wearable kennt deinen Puls. Trace kennt deinen Körper — 120+ Biomarker im Verlauf, in deiner Apotheke. Ab 30 €/Monat.",
+      "Dein Wearable kennt deinen Puls. Trace kennt deinen Körper — 120+ Biomarker im Verlauf, in deiner Apotheke. Für nur 1 €/Tag.",
     type: "website",
     locale: "de_DE",
   },

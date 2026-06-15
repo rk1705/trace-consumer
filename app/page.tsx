@@ -47,7 +47,7 @@ function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/apotheke" size="lg">
-              Mitglied werden — {formatEuro(MEMBERSHIP.monthly ?? 30)}/Monat
+              Mitglied werden — nur {formatEuro(MEMBERSHIP.perDay ?? 1)}/Tag
             </ButtonLink>
             <ButtonLink href="#so-funktionierts" variant="ghost" size="lg">
               So funktioniert&apos;s
@@ -278,7 +278,7 @@ function Pricing() {
                   <span className="text-sm text-muted">{MEMBERSHIP.unit}</span>
                 </div>
                 <p className="mt-1 text-sm font-medium text-accent-dark">
-                  entspricht {formatEuro(MEMBERSHIP.monthly ?? 30)} / Monat
+                  das sind nur {formatEuro(MEMBERSHIP.perDay ?? 1)} pro Tag
                 </p>
                 <p className="mt-3 text-xs text-muted">{MEMBERSHIP.anchor}</p>
                 <ButtonLink href="/apotheke" size="lg" className="mt-5 w-full">
@@ -424,8 +424,8 @@ function FinalCta() {
             Hör auf zu raten. Fang an zu messen.
           </h2>
           <p className="mx-auto mt-4 max-w-md text-cream/80">
-            {formatEuro(MEMBERSHIP.price)} im Jahr — nur {formatEuro(MEMBERSHIP.monthly ?? 30)} im
-            Monat. Die tiefste Ebene deiner Gesundheit, das ganze Jahr im Blick.
+            {formatEuro(MEMBERSHIP.price)} im Jahr — nur {formatEuro(MEMBERSHIP.perDay ?? 1)} am Tag.
+            Die tiefste Ebene deiner Gesundheit, das ganze Jahr im Blick.
           </p>
           <ButtonLink href="/apotheke" size="lg" className="mt-8 bg-cream text-ink hover:bg-mint">
             Mitglied werden

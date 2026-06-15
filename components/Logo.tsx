@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -7,18 +8,7 @@ export function Logo({ className = "" }: { className?: string }) {
       className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}
       aria-label="Trace.health Startseite"
     >
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-cream">
-        {/* Puls-/Trace-Mark */}
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <path
-            d="M2 12h4l2.5-7 4 14L17 9l2 3h3"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </span>
+      <Image src="/logo.png" alt="" width={28} height={28} className="h-7 w-7" priority />
       <span className="text-lg">
         Trace<span className="text-accent">.health</span>
       </span>
